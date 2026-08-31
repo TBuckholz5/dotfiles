@@ -106,3 +106,5 @@ ulimit -n 65536
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
+
+[ -f /opt/homebrew/share/rexurrect/rexurrect.plugin.zsh ] && source /opt/homebrew/share/rexurrect/rexurrect.plugin.zsh
