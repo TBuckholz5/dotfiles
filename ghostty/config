@@ -49,7 +49,7 @@
 # resize-overlay-duration = 4s 200ms
 theme = "Catppuccin Mocha"
 font-family = "Iosevka Nerd Font Mono"
-command = /opt/homebrew/bin/fish --login --interactive
+command = /bin/zsh --login --interactive
 macos-option-as-alt = true
 
 # Pass alt+hjkl through to tmux for pane navigation

@@ -69,7 +69,6 @@ if command -v jj &>/dev/null; then
 fi
 
 # --- Aliases ---
-alias ls='eza'
 alias python=python3
 
 # --- Functions ---

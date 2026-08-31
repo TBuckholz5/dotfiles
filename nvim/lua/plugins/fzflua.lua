@@ -58,19 +58,22 @@ return {
           vim.notify('Not in a jj repo', vim.log.levels.WARN)
           return
         end
-        local lines = vim.fn.systemlist 'jj status --no-pager 2>/dev/null'
+        local lines = vim.fn.systemlist [[jj diff --no-pager -T 'self.status_char() ++ "\t" ++ self.path() ++ "\n"' 2>/dev/null]]
+        if vim.v.shell_error ~= 0 then
+          vim.notify('Could not read jj changes', vim.log.levels.ERROR)
+          return
+        end
         local entries, paths = {}, {}
-        local status_hl = { M = 'DiagnosticWarn', A = 'DiagnosticOk', D = 'DiagnosticError', R = 'DiagnosticInfo' }
+        local status_hl = { M = 'DiagnosticWarn', A = 'DiagnosticOk', D = 'DiagnosticError', R = 'DiagnosticInfo', C = 'DiagnosticInfo' }
         for _, line in ipairs(lines) do
-          local st, path = line:match '^([MADR]) (.+)$'
+          local st, path = line:match '^([MADRC])\t(.+)$'
           if st and path then
-            local display = path:match '{.+ => (.+)}' or path
-            local icon, icon_hl = MiniIcons.get('file', display)
+            local icon, icon_hl = MiniIcons.get('file', path)
             local entry = fzf.utils.ansi_from_hl(status_hl[st] or 'Normal', st)
               .. ' ' .. fzf.utils.ansi_from_hl(icon_hl, icon)
-              .. ' ' .. display
+              .. ' ' .. path
             table.insert(entries, entry)
-            table.insert(paths, root .. '/' .. display)
+            paths[fzf.utils.strip_ansi_coloring(entry)] = root .. '/' .. path
           end
         end
         if #entries == 0 then
@@ -82,9 +85,12 @@ return {
           actions = {
             ['default'] = function(selected)
               if not selected or #selected == 0 then return end
-              -- fzf strips ANSI; entry format is: "S icon path"
-              local path = selected[1]:match '^%S+ %S+ (.+)$'
-              if path then vim.cmd('edit ' .. vim.fn.fnameescape(root .. '/' .. path)) end
+              local path = paths[fzf.utils.strip_ansi_coloring(selected[1])]
+              if path and vim.fn.filereadable(path) == 1 then
+                vim.cmd('edit ' .. vim.fn.fnameescape(path))
+              elseif path then
+                vim.notify('File no longer exists: ' .. path, vim.log.levels.WARN)
+              end
             end,
           },
         })

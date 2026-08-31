@@ -1,5 +1,5 @@
 theme "gruvbox-dark"
-default_shell "/opt/homebrew/bin/fish"
+default_shell "/bin/zsh"
 // Kitty keyboard protocol stays OFF. With it ON under Zellij 0.44.3 it
 // caused scroll-edit panes (Ctrl+s e) to shake endlessly and made fish
 // vi-mode keystrokes lag/leak (ESC mode-switch mis-timing). The earlier

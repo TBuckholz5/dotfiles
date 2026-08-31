@@ -110,6 +110,7 @@ done
 
 link "$DOTFILES/.tmux.conf"      ~/.tmux.conf
 link "$DOTFILES/sesh/sesh.toml"  ~/.config/sesh/sesh.toml
+link "$DOTFILES/rex/init.lua"    ~/.config/rex/init.lua
 link "$DOTFILES/ghostty/config"  "$HOME/Library/Application Support/com.mitchellh.ghostty/config"
 link "$DOTFILES/nvim"            ~/.config/nvim
 link "$DOTFILES/.vimrc"          ~/.vimrc
