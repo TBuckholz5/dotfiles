@@ -109,6 +109,7 @@ for cask in "${BREW_CASKS[@]}"; do
 done
 
 link "$DOTFILES/.tmux.conf"      ~/.tmux.conf
+link "$DOTFILES/tmux-agent-wizard/config.toml" ~/.config/tmux-agent-wizard/config.toml
 link "$DOTFILES/sesh/sesh.toml"  ~/.config/sesh/sesh.toml
 link "$DOTFILES/rex/init.lua"    ~/.config/rex/init.lua
 link "$DOTFILES/ghostty/config"  "$HOME/Library/Application Support/com.mitchellh.ghostty/config"

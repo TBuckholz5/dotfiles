@@ -1,6 +1,3 @@
-# Starship init.
-starship init fish | source
-
 # Disable the default fish greeting for parity with zsh startup.
 set -g fish_greeting
 

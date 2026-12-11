@@ -149,8 +149,6 @@ return { -- Collection of various small independent plugins/modules
 
     require('mini.tabline').setup()
 
-    require('mini.jump2d').setup { mappings = { start_jumping = 's' } }
-
     require('mini.indentscope').setup()
 
     -- J/K move selection up/down (replaces manual remaps in keymaps.lua).
