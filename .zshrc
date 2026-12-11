@@ -14,14 +14,12 @@ plug "zsh-users/zsh-autosuggestions"
 plug "zap-zsh/supercharge"
 plug "zsh-users/zsh-syntax-highlighting"
 plug "rkh/zsh-jj"
+PROMPT=${PROMPT/⚡% /}
 plug "jeffreytse/zsh-vi-mode"
 
 # Completion
 autoload -Uz compinit
 compinit
-
-# Starship prompt
-eval "$(starship init zsh)"
 
 # --- History (fish parity) ---
 HISTFILE=~/.zsh_history

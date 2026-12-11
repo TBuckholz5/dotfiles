@@ -1,11 +1,9 @@
 return {
-  'catppuccin/nvim',
+  'shaunsingh/nord.nvim',
   lazy = false,
   priority = 1000,
   config = function()
-    require('catppuccin').setup {
-      flavour = 'mocha',
-    }
-    vim.cmd.colorscheme 'catppuccin'
+    vim.o.background = 'dark'
+    vim.cmd.colorscheme 'nord'
   end,
 }
