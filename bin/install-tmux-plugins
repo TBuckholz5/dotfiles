@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH="$HOME/.local/bin:$PATH"
+plugins="$HOME/.tmux/plugins"
+mkdir -p "$plugins"
+if [ ! -d "$plugins/tpm" ]; then
+    git clone --depth 1 https://github.com/tmux-plugins/tpm "$plugins/tpm"
+fi
+
+# TPM queries server state; use a private socket to preserve running sessions.
+install_dir=$(mktemp -d)
+socket="$install_dir/tmux.sock"
+cleanup() {
+    tmux -S "$socket" kill-server 2>/dev/null || true
+    rm -rf "$install_dir"
+}
+trap cleanup EXIT
+tmux -S "$socket" -f /dev/null new-session -d -s dotfiles-install /bin/sh
+tmux -S "$socket" set-environment -g TMUX_PLUGIN_MANAGER_PATH "$plugins/"
+TMUX="$socket,0,0" "$plugins/tpm/bin/install_plugins"
