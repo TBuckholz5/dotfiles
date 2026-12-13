@@ -27,7 +27,7 @@ fi
 case "$(uname -s)" in
     Darwin)
         "$DOTFILES/create_links.sh"
-        brew install sesh zoxide
+        brew install sesh zoxide jq
         ;;
     Linux)
         if ! command -v apt-get >/dev/null; then
@@ -40,7 +40,7 @@ case "$(uname -s)" in
         fi
         "${sudo_cmd[@]}" apt-get update
         "${sudo_cmd[@]}" env DEBIAN_FRONTEND=noninteractive apt-get install -y \
-            ca-certificates curl git tmux fzf fd-find ripgrep zoxide \
+            ca-certificates curl git tmux fzf fd-find ripgrep zoxide jq \
             build-essential pkg-config libevent-dev libncurses-dev bison
         if ! command -v fd >/dev/null; then
             link "$(command -v fdfind)" "$HOME/.local/bin/fd"
