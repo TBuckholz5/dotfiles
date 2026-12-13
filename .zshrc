@@ -17,10 +17,6 @@ plug "rkh/zsh-jj"
 PROMPT=${PROMPT/⚡% /}
 plug "jeffreytse/zsh-vi-mode"
 
-# Completion
-autoload -Uz compinit
-compinit
-
 # --- History (fish parity) ---
 HISTFILE=~/.zsh_history
 HISTSIZE=100000
@@ -54,9 +50,26 @@ fi
 
 # --- NVM ---
 export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
-nvm use 22 &>/dev/null
+() {
+  local -a node_bins=("$NVM_DIR"/versions/node/v22.*/bin(N/n))
+  (( $#node_bins )) && export PATH="$node_bins[-1]:$PATH"
+}
+
+nvm() {
+  local nvm_script
+  for nvm_script in /opt/homebrew/opt/nvm/nvm.sh "$NVM_DIR/nvm.sh"; do
+    if [[ -s "$nvm_script" ]]; then
+      unfunction nvm
+      source "$nvm_script" --no-use
+      [[ -s /opt/homebrew/opt/nvm/etc/bash_completion.d/nvm ]] &&
+        source /opt/homebrew/opt/nvm/etc/bash_completion.d/nvm
+      nvm "$@"
+      return
+    fi
+  done
+  print -u2 'NVM is not installed.'
+  return 127
+}
 
 # --- jj completion ---
 if command -v jj &>/dev/null; then
