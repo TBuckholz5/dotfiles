@@ -13,8 +13,6 @@ function zvm_after_init() {
 plug "zsh-users/zsh-autosuggestions"
 plug "zap-zsh/supercharge"
 plug "zsh-users/zsh-syntax-highlighting"
-plug "rkh/zsh-jj"
-PROMPT=${PROMPT/⚡% /}
 plug "jeffreytse/zsh-vi-mode"
 
 # --- History (fish parity) ---
@@ -119,3 +117,9 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
 [ -f /opt/homebrew/share/rexurrect/rexurrect.plugin.zsh ] && source /opt/homebrew/share/rexurrect/rexurrect.plugin.zsh
+
+if command -v oh-my-posh &>/dev/null; then
+  eval "$(oh-my-posh init zsh --config "$HOME/dotfiles/oh-my-posh/compact.omp.json")"
+else
+  PROMPT='%F{cyan}%1~%f %(?.%F{green}.%F{red})❯%f '
+fi

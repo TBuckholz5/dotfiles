@@ -70,6 +70,7 @@ BREW_PACKAGES=(
     go
     buf
     starship
+    oh-my-posh
     dmmulroy/tap/jj-starship
 )
 

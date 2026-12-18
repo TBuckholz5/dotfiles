@@ -1,0 +1,52 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "streaming": 5,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "#88c0d0",
+          "template": "{{ .Path }} ",
+          "options": {
+            "style": "folder"
+          }
+        },
+        {
+          "type": "jujutsu",
+          "style": "plain",
+          "placeholder": " ",
+          "foreground": "#b48ead",
+          "template": "{{ if .ClosestBookmarks }}{{ .ClosestBookmarks }}{{ else }}{{ .ChangeID }}{{ end }}{{ if .Working.Changed }}*{{ end }} ",
+          "options": {
+            "change_id_min_len": 9,
+            "ignore_working_copy": true
+          }
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "placeholder": " ",
+          "foreground": "#b48ead",
+          "template": "{{ .HEAD }}{{ if or .Working.Changed .Staging.Changed }}*{{ end }} ",
+          "options": {
+            "disable_with_jj": true,
+            "branch_icon": ""
+          }
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#a3be8c",
+          "foreground_templates": ["{{ if gt .Code 0 }}#bf616a{{ end }}"],
+          "template": "❯"
+        }
+      ]
+    }
+  ]
+}
