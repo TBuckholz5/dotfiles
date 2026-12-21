@@ -23,6 +23,8 @@ link() {
     echo "Linked $dest -> $src"
 }
 
+link "$DOTFILES/AGENTS.md" "$HOME/AGENTS.md"
+
 backup_fish_config() {
     if [ -f "$FISH_CONFIG_FILE" ] && [ ! -L "$FISH_CONFIG_FILE" ]; then
         local backup_target="$FISH_CONFIG_BACKUP"
