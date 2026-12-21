@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-CURRENT="$(tmux display-message -p '#{session_name}')"
-TARGET="$(tmux list-sessions -F '#{session_last_attached} #{session_name}' \
-    | grep -v " scratch-" \
-    | grep -v " $CURRENT$" \
+CURRENT="$(tmux display-message -p '#{session_id}')"
+TARGET="$(tmux list-sessions -F '#{session_last_attached} #{session_id} #{?@floating-popup-session,1,0} #{session_name}' \
+    | awk -v current="$CURRENT" '$2 != current && $3 == 0 && $4 !~ /^scratch-/ {print $1, $2}' \
     | sort -rn \
     | awk 'NR==1{print $2}')"
 
