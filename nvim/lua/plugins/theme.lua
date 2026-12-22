@@ -1,9 +1,9 @@
 return {
-  'shaunsingh/nord.nvim',
+  'shatur/neovim-ayu',
   lazy = false,
   priority = 1000,
   config = function()
     vim.o.background = 'dark'
-    vim.cmd.colorscheme 'nord'
+    vim.cmd.colorscheme 'ayu'
   end,
 }
